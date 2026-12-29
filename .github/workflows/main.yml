@@ -1,0 +1,33 @@
+name: Build TG-RAT
+
+on:
+  push:
+    branches: [ main ] # Или master, зависит от ветки в твоем форке
+  workflow_dispatch: # Позволит запускать билд вручную по кнопке
+
+jobs:
+  build:
+    runs-on: windows-latest # Нам нужна Windows для сборки .exe через nuitka/mingw
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Set up Python 3.12
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.12'
+
+    - name: Install dependencies
+      run: |
+        pip install pyTelegramBotAPI tabulate PyAutoGUI numpy opencv-python Pillow psutil soundfile sounddevice nuitka
+
+    - name: Build with Nuitka
+      run: |
+        python -m nuitka --mingw64 --onefile --windows-disable-console --follow-imports --remove-output main.pyw
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: TG-RAT-Build
+        path: main.exe
