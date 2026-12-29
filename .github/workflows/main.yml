@@ -1,13 +1,13 @@
-name: Build TG-RAT
+name: Build TG-RAT with Auto-Dependency-Walker
 
 on:
   push:
-    branches: [ main ] # Или master, зависит от ветки в твоем форке
-  workflow_dispatch: # Позволит запускать билд вручную по кнопке
+    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   build:
-    runs-on: windows-latest # Нам нужна Windows для сборки .exe через nuitka/mingw
+    runs-on: windows-latest
     
     steps:
     - name: Checkout code
@@ -22,7 +22,16 @@ jobs:
       run: |
         pip install pyTelegramBotAPI tabulate PyAutoGUI numpy opencv-python Pillow psutil soundfile sounddevice nuitka
 
+    - name: Download Dependency Walker
+      # Скачиваем последнюю стабильную версию (2.2)
+      run: |
+        curl -L https://www.dependencywalker.com/2260x86.zip -o deps.zip
+        7z x deps.zip
+        # Перемещаем depends.exe в текущую директорию, чтобы Nuitka его нашел
+        move depends.exe .
+
     - name: Build with Nuitka
+      # Флаг --recurse-all помогает захватить все зависимости, но без Depends.exe он всё равно может потребовать интерактивного ввода
       run: |
         python -m nuitka --mingw64 --onefile --windows-disable-console --follow-imports --remove-output main.pyw
 
