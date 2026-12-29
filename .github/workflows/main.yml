@@ -11,7 +11,7 @@ jobs:
     
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
 
     - name: Set up Python 3.12
       uses: actions/setup-python@v4
@@ -27,7 +27,7 @@ jobs:
         python -m nuitka --mingw64 --onefile --windows-disable-console --follow-imports --remove-output main.pyw
 
     - name: Upload artifact
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: TG-RAT-Build
         path: main.exe
