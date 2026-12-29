@@ -6,7 +6,7 @@ class Config:
         self.app_name = "Windows Update Helper"
         self.temp_path = os.path.join(os.getenv('APPDATA'), self.app_name, "temp_path")
 
-        self.TELEGRAM_API = "your bot API here"
+        self.TELEGRAM_API = "8819533282:AAE5_7KWITpHm9P_bR-m2bvdAK8W3t1M7I0"
 
         self.encrypted_ids_file = os.path.join(self.temp_path, "localdata.txt")
         self.ENCRYPTION_KEY = self.TELEGRAM_API.split(":")[1]
